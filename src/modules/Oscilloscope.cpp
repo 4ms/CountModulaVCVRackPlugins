@@ -618,6 +618,10 @@ struct OscilloscopeWidget : ModuleWidget {
 
 		// set panel based on current default
 		#include "../themes/setPanel.hpp"
+#ifdef METAMODULE
+		// The MetaModule build has no panel SVG, so setPanel() leaves the size at 0
+		box.size = Vec(RACK_GRID_WIDTH * 50, RACK_GRID_HEIGHT);
+#endif
 		
 		addChild(createWidget<CountModulaScrew>(Vec(RACK_GRID_WIDTH, 0)));
 		addChild(createWidget<CountModulaScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
@@ -627,7 +631,7 @@ struct OscilloscopeWidget : ModuleWidget {
 		{
 			OscilloscopeDisplay *display = new OscilloscopeDisplay();
 			display->module = module;
-			display->box.pos = Vec(240, 20);
+			display->box.pos = Vec(240, 10);
 			display->box.size = Vec(480, box.size.y - 20);
 			addChild(display);
 			this->display = display;
