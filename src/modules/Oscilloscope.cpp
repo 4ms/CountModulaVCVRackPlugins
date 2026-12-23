@@ -627,8 +627,8 @@ struct OscilloscopeWidget : ModuleWidget {
 		{
 			OscilloscopeDisplay *display = new OscilloscopeDisplay();
 			display->module = module;
-			display->box.pos = Vec(240, 20);
-			display->box.size = Vec(480, box.size.y - 20);
+			display->box.pos = Vec(240, 10);
+			display->box.size = Vec(480, RACK_GRID_HEIGHT - 20);
 			addChild(display);
 			this->display = display;
 		}
@@ -751,7 +751,7 @@ struct OscilloscopeWidget : ModuleWidget {
 	
 	void step() override{
 		if (module) {
-			display->box.size = Vec(480, box.size.y - 20);
+			display->box.size = Vec(480, RACK_GRID_HEIGHT - 20);
 			display->box.pos = Vec(240, 10);
 			ModuleWidget::step();
 			
